@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co;"
+    />
+    <title>تسجيل دخول المدير | منصة تحفيظ الألحان الكنسية</title>
+
+    <!-- Arabic Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Project Styles -->
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/login.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <div>
+          <h1 class="site-header__title">منصة تحفيظ الألحان الكنسية</h1>
+          <p class="site-header__subtitle">بوابة الدخول الآمنة لإدارة المنصة</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content login-main">
+      <div class="container">
+        <section class="card login-card" aria-labelledby="login-heading">
+          <div class="login-card__header">
+            <span class="login-card__badge">منطقة محمية</span>
+            <h2 id="login-heading" class="card__title">تسجيل دخول المدير</h2>
+            <p class="login-card__desc">
+              أدخل بيانات حساب المدير المعتمد للانتقال إلى لوحة إدارة الألحان
+              والتوقيتات.
+            </p>
+          </div>
+
+          <!-- Status / Error Message -->
+          <div
+            id="login-alert"
+            class="alert hidden"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <form id="login-form" novalidate>
+            <div class="form-group">
+              <label for="login-email" class="form-label"
+                >البريد الإلكتروني</label
+              >
+              <input
+                type="email"
+                id="login-email"
+                class="form-control login-card__ltr-input"
+                autocomplete="email"
+                required
+                placeholder="admin@example.com"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="login-password" class="form-label">كلمة المرور</label>
+              <div class="password-field">
+                <input
+                  type="password"
+                  id="login-password"
+                  class="form-control login-card__ltr-input password-field__input"
+                  autocomplete="current-password"
+                  required
+                  minlength="8"
+                  placeholder="••••••••"
+                />
+                <button
+                  type="button"
+                  id="toggle-password-btn"
+                  class="btn btn--secondary btn--sm password-field__toggle"
+                  aria-label="إظهار كلمة المرور"
+                >
+                  إظهار
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              id="login-btn"
+              class="btn btn--primary login-card__submit"
+            >
+              دخول إلى لوحة الإدارة
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        منصة تحفيظ الألحان الكنسية المتزامنة - بوابة الإدارة المؤمنة
+      </div>
+    </footer>
+
+    <!-- Supabase JS Client v2 -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Login Page Controller Module -->
+    <script type="module" src="./js/pages/login-page.js"></script>
+  </body>
+</html>

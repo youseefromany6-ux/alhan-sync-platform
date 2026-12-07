@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co;"
+    />
+    <title>لوحة الإدارة | منصة تحفيظ الألحان الكنسية</title>
+
+    <!-- Arabic Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Project Styles -->
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/admin.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <div>
+          <h1 class="site-header__title">لوحة إدارة منصة تحفيظ الألحان</h1>
+          <p class="site-header__subtitle">
+            إدارة التصنيفات، الملفات الصوتية، وصفحات الألحان بأمان
+          </p>
+        </div>
+        <button
+          type="button"
+          id="logout-btn"
+          class="btn btn--secondary btn--sm hidden"
+        >
+          تسجيل الخروج
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <!-- Global Status / Error Alert -->
+        <div
+          id="global-alert"
+          class="alert hidden"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <!-- 1. Protected Admin Dashboard Section (Sequential Single-Column Flow) -->
+        <section
+          id="dashboard-section"
+          class="admin-flow hidden"
+          aria-label="إدارة المحتوى"
+        >
+          <!-- Step 1: Add New Category -->
+          <article class="card">
+            <h2 class="card__title">1. إضافة تصنيف جديد</h2>
+            <form id="category-form" novalidate>
+              <div class="form-group">
+                <label for="cat-title" class="form-label">اسم التصنيف *</label>
+                <input
+                  type="text"
+                  id="cat-title"
+                  class="form-control"
+                  maxlength="120"
+                  required
+                  placeholder="مثال: ألحان القداس الإلهي"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="cat-desc" class="form-label"
+                  >وصف مختصر (اختياري)</label
+                >
+                <input
+                  type="text"
+                  id="cat-desc"
+                  class="form-control"
+                  maxlength="500"
+                  placeholder="وصف بسيط يوضح محتوى هذا القسم"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="cat-order" class="form-label">ترتيب الظهور</label>
+                <input
+                  type="number"
+                  id="cat-order"
+                  class="form-control"
+                  min="0"
+                  step="1"
+                  value="0"
+                />
+                <span class="form-hint"
+                  >الأرقام الأصغر تظهر أولاً في الصفحة الرئيسية (0، 1،
+                  2...).</span
+                >
+              </div>
+
+              <button type="submit" id="save-cat-btn" class="btn btn--primary">
+                حفظ التصنيف
+              </button>
+            </form>
+          </article>
+
+          <!-- Step 2: Current Categories List -->
+          <article class="card">
+            <h2 class="card__title">2. التصنيفات الحالية</h2>
+            <div id="categories-container">
+              <p class="empty-state">جاري تحميل التصنيفات...</p>
+            </div>
+          </article>
+
+          <!-- Step 3: Add New Hymn -->
+          <article class="card">
+            <h2 class="card__title">3. إضافة لحن جديد</h2>
+            <form id="hymn-form" novalidate>
+              <div class="form-group">
+                <label for="hymn-category" class="form-label">التصنيف *</label>
+                <select id="hymn-category" class="form-control" required>
+                  <option value="">-- اختر التصنيف --</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="hymn-title" class="form-label">اسم اللحن *</label>
+                <input
+                  type="text"
+                  id="hymn-title"
+                  class="form-control"
+                  maxlength="150"
+                  required
+                  placeholder="مثال: لحن إپؤورو (يا ملك السلام)"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="hymn-audio" class="form-label"
+                  >الملف الصوتي للحن *</label
+                >
+                <input
+                  type="file"
+                  id="hymn-audio"
+                  class="form-control"
+                  accept="audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/ogg,audio/wav"
+                  required
+                />
+                <span id="audio-duration-display" class="form-hint">
+                  الصيغ المسموحة: MP3, M4A, OGG, WAV (بحد أقصى 25 ميجابايت).
+                </span>
+              </div>
+
+              <div class="form-group">
+                <label for="hymn-pages" class="form-label"
+                  >صور صفحات اللحن (بالترتيب) *</label
+                >
+                <input
+                  type="file"
+                  id="hymn-pages"
+                  class="form-control"
+                  accept="image/webp,image/png,image/jpeg"
+                  multiple
+                  required
+                />
+                <span class="form-hint">
+                  يمكنك تحديد أكثر من صورة معاً (WEBP, PNG, JPG - بحد أقصى 5
+                  ميجابايت لكل صورة).
+                </span>
+                <ul
+                  id="pages-preview-list"
+                  class="page-preview-list hidden"
+                ></ul>
+              </div>
+
+              <div class="form-group">
+                <label class="checkbox-row" for="hymn-published">
+                  <input type="checkbox" id="hymn-published" />
+                  <span>نشر اللحن للزوار مباشرة بعد الحفظ</span>
+                </label>
+                <span class="form-hint">
+                  إذا تركته غير محدد، سيُحفظ اللحن كـ "مسودة" حتى تضبط توقيتاته
+                  في الخطوة التالية.
+                </span>
+              </div>
+
+              <button type="submit" id="save-hymn-btn" class="btn btn--accent">
+                رفع وحفظ اللحن
+              </button>
+            </form>
+          </article>
+
+          <!-- Step 4: Saved Hymns List -->
+          <article class="card">
+            <h2 class="card__title">4. الألحان المحفوظة</h2>
+            <div id="hymns-container">
+              <p class="empty-state">جاري تحميل الألحان...</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- 2. Interactive Timing & Segment Sync Editor Section (Full Width) -->
+        <section
+          id="sync-editor-section"
+          class="sync-editor hidden"
+          aria-label="محرر التوقيتات والمقاطع"
+        >
+          <div class="card sync-editor__header">
+            <div>
+              <h2 id="sync-hymn-title" class="sync-editor__title">
+                ضبط توقيت اللحن
+              </h2>
+              <p id="sync-hymn-meta" class="item-row__meta">
+                جاري تحميل بيانات اللحن...
+              </p>
+            </div>
+            <button
+              type="button"
+              id="close-sync-btn"
+              class="btn btn--secondary"
+            >
+              العودة إلى لوحة التحكم
+            </button>
+          </div>
+
+          <!-- Sticky Audio Player & Live Timestamp Clock -->
+          <div class="sync-player-bar">
+            <audio
+              id="sync-audio-player"
+              class="sync-player-bar__audio"
+              controls
+              preload="metadata"
+            ></audio>
+            <div class="sync-player-bar__clock" aria-live="off">
+              <span class="sync-player-bar__clock-label">التوقيت الحالي</span>
+              <span id="sync-live-clock" class="sync-player-bar__clock-value"
+                >00:00.0</span
+              >
+            </div>
+          </div>
+
+          <!-- Two-Column Workspace -->
+          <div class="sync-workspace">
+            <!-- Column 1: Pages Timing Controls -->
+            <article class="card">
+              <h3 class="card__title">أولاً: توقيت ظهور كل صفحة</h3>
+              <p class="form-hint">
+                شغّل الصوت واضغط على <strong>"التقاط"</strong> عند بداية ونهاية
+                كل صفحة، أو اكتب الوقت بصيغة <code>01:12.5</code> أو بالثواني.
+              </p>
+              <div id="sync-pages-list" class="sync-pages-list"></div>
+              <button
+                type="button"
+                id="save-pages-timing-btn"
+                class="btn btn--accent"
+              >
+                حفظ توقيتات جميع الصفحات
+              </button>
+            </article>
+
+            <!-- Column 2: Active Page Preview & Segments (Verses) -->
+            <div class="admin-stack">
+              <article class="card">
+                <div class="sync-preview__toolbar">
+                  <h3 id="sync-preview-page-label" class="card__title">
+                    معاينة الصفحة
+                  </h3>
+                  <button
+                    type="button"
+                    id="sync-play-page-btn"
+                    class="btn btn--primary btn--sm"
+                  >
+                    تشغيل من بداية الصفحة
+                  </button>
+                </div>
+                <div class="sync-preview__frame">
+                  <img
+                    id="sync-preview-img"
+                    class="sync-preview__img"
+                    alt="صورة صفحة اللحن المحددة"
+                  />
+                </div>
+              </article>
+
+              <article class="card">
+                <h3 id="sync-segments-heading" class="card__title">
+                  ثانياً: مقاطع / أرباع الصفحة المحددة
+                </h3>
+                <form id="segment-form" novalidate>
+                  <div class="form-group">
+                    <label for="segment-label" class="form-label"
+                      >نص أو عنوان المقطع / الربع *</label
+                    >
+                    <input
+                      type="text"
+                      id="segment-label"
+                      class="form-control"
+                      maxlength="250"
+                      required
+                      placeholder="مثال: الربع الأول - إپؤورو إنتي تي هيريني"
+                    />
+                  </div>
+
+                  <div class="sync-time-grid form-group">
+                    <div class="sync-time-box">
+                      <label for="segment-start" class="sync-time-box__label"
+                        >وقت البداية *</label
+                      >
+                      <div class="sync-time-box__controls">
+                        <input
+                          type="text"
+                          id="segment-start"
+                          class="form-control sync-time-input"
+                          required
+                          placeholder="00:00.0"
+                        />
+                        <button
+                          type="button"
+                          id="capture-seg-start-btn"
+                          class="btn btn--secondary btn--sm"
+                        >
+                          التقاط
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="sync-time-box">
+                      <label for="segment-end" class="sync-time-box__label"
+                        >وقت النهاية *</label
+                      >
+                      <div class="sync-time-box__controls">
+                        <input
+                          type="text"
+                          id="segment-end"
+                          class="form-control sync-time-input"
+                          required
+                          placeholder="00:05.0"
+                        />
+                        <button
+                          type="button"
+                          id="capture-seg-end-btn"
+                          class="btn btn--secondary btn--sm"
+                        >
+                          التقاط
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    id="add-segment-btn"
+                    class="btn btn--primary"
+                  >
+                    إضافة المقطع للصفحة
+                  </button>
+                </form>
+
+                <div
+                  id="sync-segments-list"
+                  class="item-list"
+                  style="margin-top: 1rem"
+                ></div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        منصة تحفيظ الألحان الكنسية المتزامنة - لوحة الإدارة المؤمنة
+      </div>
+    </footer>
+
+    <!-- Supabase JS Client v2 -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Admin Page Controller Module -->
+    <script type="module" src="./js/pages/admin-page.js"></script>
+  </body>
+</html>

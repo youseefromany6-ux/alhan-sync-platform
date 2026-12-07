@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; media-src 'self' https://*.supabase.co; connect-src 'self' https://*.supabase.co;"
+    />
+    <title>منصة تحفيظ الألحان الكنسية المتزامنة</title>
+
+    <!-- Arabic Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Project Styles -->
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/player.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <div>
+          <h1 class="site-header__title">
+            منصة تحفيظ الألحان الكنسية المتزامنة
+          </h1>
+          <p class="site-header__subtitle">
+            استمع وتابع كلمات وصفحات الألحان الكنسية لحظة بلحظة
+          </p>
+        </div>
+        <button
+          type="button"
+          id="back-to-library-btn"
+          class="btn btn--secondary btn--sm hidden"
+        >
+          العودة لقائمة الألحان
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container">
+        <!-- Global Status / Error Alert -->
+        <div
+          id="public-alert"
+          class="alert hidden"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <!-- 1. Public Library Section (Categories & Published Hymns) -->
+        <section
+          id="library-section"
+          class="library-view"
+          aria-label="مكتبة الألحان"
+        >
+          <!-- Category Filter Tabs -->
+          <div
+            id="category-tabs"
+            class="category-tabs"
+            role="tablist"
+            aria-label="تصنيفات الألحان"
+          ></div>
+
+          <!-- Published Hymns List -->
+          <div id="public-hymns-container">
+            <p class="empty-state">جاري تحميل مكتبة الألحان...</p>
+          </div>
+        </section>
+
+        <!-- 2. Synchronized Hymn Player Section -->
+        <section
+          id="player-section"
+          class="player-view hidden"
+          aria-label="مشغل تحفيظ اللحن"
+        >
+          <!-- Hymn Header -->
+          <div class="card player-header">
+            <div>
+              <span id="player-category-badge" class="badge badge--published"
+                >التصنيف</span
+              >
+              <h2 id="player-hymn-title" class="player-header__title">
+                اسم اللحن
+              </h2>
+            </div>
+            <div class="player-header__controls">
+              <label for="playback-speed-select" class="player-speed-label"
+                >سرعة الصوت:</label
+              >
+              <select
+                id="playback-speed-select"
+                class="form-control player-speed-select"
+              >
+                <option value="0.75">0.75x (بطيء للتحفيظ)</option>
+                <option value="0.9">0.90x</option>
+                <option value="1" selected>1.0x (عادي)</option>
+                <option value="1.25">1.25x</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Sticky Audio Player & Repeat Controls -->
+          <div class="player-audio-bar">
+            <audio
+              id="hymn-audio-player"
+              class="player-audio-bar__audio"
+              controls
+              preload="metadata"
+            ></audio>
+
+            <div class="player-audio-bar__actions">
+              <button
+                type="button"
+                id="loop-segment-btn"
+                class="btn btn--secondary btn--sm"
+                aria-pressed="false"
+              >
+                تكرار الربع الحالي: متوقف
+              </button>
+            </div>
+          </div>
+
+          <!-- Two-Column Sync Workspace: Active Page Image + Synchronized Segments -->
+          <div class="player-workspace">
+            <!-- Page Viewer -->
+            <article class="card player-page-card">
+              <div class="player-page-card__toolbar">
+                <button
+                  type="button"
+                  id="prev-page-btn"
+                  class="btn btn--secondary btn--sm"
+                >
+                  الصفحة السابقة
+                </button>
+                <span
+                  id="current-page-indicator"
+                  class="player-page-card__indicator"
+                >
+                  صفحة 1 من 1
+                </span>
+                <button
+                  type="button"
+                  id="next-page-btn"
+                  class="btn btn--secondary btn--sm"
+                >
+                  الصفحة التالية
+                </button>
+              </div>
+
+              <div class="player-page-card__frame">
+                <img
+                  id="active-page-image"
+                  class="player-page-card__img"
+                  alt="صورة صفحة اللحن الحالية"
+                />
+              </div>
+            </article>
+
+            <!-- Synchronized Segments (Verses) List -->
+            <article class="card player-segments-card">
+              <h3 id="segments-card-title" class="card__title">
+                مقاطع / أرباع الصفحة الحالية
+              </h3>
+              <p class="form-hint">
+                اضغط على أي ربع للانتقال إليه مباشرة، أو فعّل زر التكرار لحفظه.
+              </p>
+              <div id="public-segments-list" class="segments-sync-list"></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span
+          >إعداد المهندس يوسف روماني - منصة تحفيظ الألحان الكنسية
+          المتزامنة</span
+        >
+        <a href="./login.html" class="site-footer__admin-link">دخول الإدارة</a>
+      </div>
+    </footer>
+
+    <!-- Supabase JS Client v2 -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Public Player Controller Module -->
+    <script type="module" src="./js/pages/index-page.js"></script>
+  </body>
+</html>

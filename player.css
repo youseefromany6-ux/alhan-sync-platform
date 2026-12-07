@@ -1,0 +1,282 @@
+/* ============================================================================
+   Alhan Sync Platform - Public Library & Synchronized Player Styles
+   Priority: Mobile-First Responsiveness, Readability, and Clean Separation
+   ============================================================================ */
+
+.library-view {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+/* Category Tabs */
+.category-tabs {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.category-tab {
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-main);
+    font-weight: 600;
+    font-size: 0.925rem;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.category-tab:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+.category-tab--active {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    border-color: var(--color-primary);
+}
+
+/* Hymns Cards Grid */
+.hymns-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+}
+
+@media (min-width: 720px) {
+    .hymns-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.hymn-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-md);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hymn-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.hymn-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+.hymn-card__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-top: var(--space-xs);
+}
+
+/* ============================================================================
+   Synchronized Player View
+   ============================================================================ */
+
+.player-view {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.player-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.player-header__title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-top: var(--space-xs);
+}
+
+.player-header__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.player-speed-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.player-speed-select {
+    width: auto;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.9rem;
+}
+
+/* Sticky Audio Player Bar */
+.player-audio-bar {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    background-color: var(--color-bg-surface);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    box-shadow: var(--shadow-md);
+}
+
+.player-audio-bar__audio {
+    flex: 1;
+    min-width: 240px;
+}
+
+.player-audio-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.btn--loop-active {
+    background-color: var(--color-accent);
+    color: var(--color-text-inverse);
+    border-color: var(--color-accent);
+}
+
+/* Two-Column Sync Workspace */
+.player-workspace {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+}
+
+@media (min-width: 900px) {
+    .player-workspace {
+        grid-template-columns: 1.25fr 1fr;
+        align-items: start;
+    }
+}
+
+.player-page-card__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.player-page-card__indicator {
+    font-weight: 700;
+    color: var(--color-primary);
+    font-size: 0.95rem;
+}
+
+.player-page-card__frame {
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 280px;
+}
+
+.player-page-card__img {
+    max-height: 560px;
+    width: auto;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Segments Sync List */
+.segments-sync-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+}
+
+.segment-item-btn {
+    width: 100%;
+    text-align: right;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: 0.8rem 1rem;
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.segment-item-btn:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+.segment-item-btn--active {
+    background-color: var(--color-bg-highlight);
+    border: 2px solid var(--color-accent);
+    box-shadow: var(--shadow-sm);
+}
+
+.segment-item-btn__label {
+    font-weight: 700;
+    color: var(--color-text-main);
+    word-break: break-word;
+}
+
+.segment-item-btn__time {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-primary);
+    direction: ltr;
+    flex-shrink: 0;
+}
+
+/* Footer Layout */
+.site-footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.site-footer__admin-link {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.825rem;
+}
+
+.site-footer__admin-link:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.empty-state {
+    text-align: center;
+    padding: var(--space-xl);
+    color: var(--color-text-muted);
+    background-color: var(--color-bg-surface);
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--color-border);
+}

@@ -1,0 +1,340 @@
+/* ============================================================================
+   Alhan Sync Platform - Admin Dashboard Styles
+   Priority: Clean Separation of Concerns & Mobile-First Responsiveness
+   ============================================================================ */
+
+/* Sequential Single-Column Dashboard Flow */
+.admin-flow {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    max-width: 860px;
+    width: 100%;
+    margin-inline: auto;
+}
+
+.admin-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+/* Selected Pages Preview List */
+.page-preview-list {
+    list-style: none;
+    margin-top: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.page-preview-list__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: 0.45rem 0.75rem;
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+}
+
+.page-preview-list__badge {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+}
+
+/* Categories & Hymns Management Lists */
+.item-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: 0.85rem 1rem;
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    flex-wrap: wrap;
+}
+
+.item-row__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.item-row__title {
+    font-weight: 700;
+    color: var(--color-text-main);
+    word-break: break-word;
+}
+
+.item-row__meta {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+.item-row__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    flex-wrap: wrap;
+}
+
+.empty-state {
+    text-align: center;
+    padding: var(--space-lg);
+    color: var(--color-text-muted);
+    background-color: var(--color-bg-subtle);
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--color-border);
+}
+
+/* Checkbox Row */
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.checkbox-row input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+/* ============================================================================
+   Interactive Timing & Segment Sync Editor Styles
+   ============================================================================ */
+
+.sync-editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.sync-editor__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.sync-editor__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* Live Audio Player Bar */
+.sync-player-bar {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    background-color: var(--color-bg-surface);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    box-shadow: var(--shadow-md);
+}
+
+.sync-player-bar__audio {
+    flex: 1;
+    min-width: 240px;
+}
+
+.sync-player-bar__clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-md);
+    min-width: 120px;
+}
+
+.sync-player-bar__clock-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.sync-player-bar__clock-value {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+    direction: ltr;
+}
+
+/* Two-Column Workspace inside Sync Editor */
+.sync-workspace {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+}
+
+@media (min-width: 920px) {
+    .sync-workspace {
+        grid-template-columns: 1fr 1.25fr;
+        align-items: start;
+    }
+}
+
+/* Active Page Image Preview */
+.sync-preview__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.sync-preview__frame {
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 260px;
+}
+
+.sync-preview__img {
+    max-height: 520px;
+    width: auto;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Page Timing Rows */
+.sync-pages-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+.sync-page-row {
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.sync-page-row--active {
+    border-color: var(--color-accent);
+    background-color: var(--color-bg-highlight);
+}
+
+.sync-page-row__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.sync-page-row__name {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.sync-time-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+}
+
+@media (min-width: 560px) {
+    .sync-time-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.sync-time-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.sync-time-box__label {
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.sync-time-box__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.sync-time-input {
+    font-family: var(--font-mono);
+    direction: ltr;
+    text-align: center;
+    padding: 0.45rem 0.5rem;
+    min-width: 90px;
+}
+
+/* Segments List Inside Selected Page */
+.segment-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: 0.7rem 0.85rem;
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    flex-wrap: wrap;
+}
+
+.segment-row__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.segment-row__title {
+    font-weight: 700;
+    color: var(--color-text-main);
+    word-break: break-word;
+}
+
+.segment-row__time {
+    font-family: var(--font-mono);
+    font-size: 0.825rem;
+    color: var(--color-primary);
+    direction: ltr;
+    text-align: right;
+}

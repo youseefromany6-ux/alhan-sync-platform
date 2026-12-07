@@ -1,0 +1,68 @@
+/* ============================================================================
+   Alhan Sync Platform - Standalone Admin Login Page Styles
+   Priority: Clean Separation of Concerns & Mobile-First Responsiveness
+   ============================================================================ */
+
+.login-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 160px);
+    padding: var(--space-xl) 0;
+}
+
+.login-card {
+    max-width: 460px;
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--space-xl);
+}
+
+.login-card__header {
+    margin-bottom: var(--space-lg);
+}
+
+.login-card__badge {
+    display: inline-block;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.login-card__desc {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.login-card__ltr-input {
+    direction: ltr;
+    text-align: left;
+}
+
+/* Password Input with Show/Hide Toggle Button */
+.password-field {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-xs);
+}
+
+.password-field__input {
+    flex: 1;
+}
+
+.password-field__toggle {
+    flex-shrink: 0;
+    min-width: 72px;
+}
+
+.login-card__submit {
+    width: 100%;
+    margin-top: var(--space-sm);
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+}
